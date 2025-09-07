@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Anggota</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay"><div class="spinner"></div></div>
+
+  <!-- Login Form -->
+  <div class="container" id="loginForm">
+    <div class="login-box">
+      <h2>Login Anggota</h2>
+      <input type="text" id="username" placeholder="Nama">
+      <input type="password" id="password" placeholder="Password">
+      <button onclick="login()">Login</button>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="close-btn" onclick="toggleSidebar()">❌</div>
+    <h2 id="sidebarName">Anggota</h2>
+    <ul id="menuList">
+      <li><a href="#">🏠 Dashboard</a></li>
+      <li><a href="absen.html">👤 Presensi</a></li>
+      <li><a href="#statistik">📊 Statistik</a></li>
+      <li><a href="#tabel">📋 Data Anggota</a></li>
+      <li><a href="#pengumuman">📢 Pengumuman</a></li>
+      <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="main" id="dashboard">
+    <div class="header">
+      <h1 id="welcomeName">Dashboard Anggota</h1>
+      <button onclick="toggleSidebar()">☰ Menu</button>
+    </div>
+
+    <!-- Top 3 Anggota Teraktif -->
+    <div class="table-section" id="top3Section">
+      <h2>🏆 3 Anggota Teraktif</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Peringkat</th><th>Nama</th><th>Jumlah Hadir</th></tr></thead>
+          <tbody id="tableTop3"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Grafik Garis Anggota Teraktif -->
+    <div class="table-section" id="grafikTeraktif" style="overflow-x:auto;">
+      <h2>Anggota Teraktif</h2>
+      <div style="min-width:800px;">
+        <canvas id="chartTeraktif"></canvas>
+      </div>
+    </div>
+
+    <!-- Pengumuman -->
+    <div class="announcement" id="pengumuman">
+      <h2>Pengumuman</h2>
+      <ul id="listPengumuman"><li>Loading...</li></ul>
+    </div>
+
+    <!-- Statistik -->
+    <div class="cards" id="statistik">
+      <div class="card"><h3>Total Anggota</h3><p id="totalAnggota">...</p></div>
+      <div class="card"><h3>Anggota Aktif</h3><p id="anggotaAktif">...</p></div>
+      <div class="card"><h3>Acara Terdekat</h3><p id="acaraTerdekat">...</p></div>
+    </div>
+
+    <!-- Profil -->
+    <div class="profile" id="profil">
+      <h2>Profil Anggota</h2>
+      <p><b>Nama:</b> <span id="profilNama">-</span></p>
+      <p><b>Email:</b> <span id="profilEmail">-</span></p>
+      <p><b>Status:</b> <span id="profilStatus">-</span></p>
+    </div>
+
+    <!-- Data Anggota -->
+    <div class="table-section" id="tabel">
+      <h2>Data Anggota</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Nama</th><th>Email</th><th>Status</th></tr></thead>
+          <tbody id="tableAnggota"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+  <script src="script.js"></script>
+</body>
+</html>
